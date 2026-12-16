@@ -70,14 +70,16 @@ exports.deleteProduct = catchAsync(async (req, res, next) => {
 });
 
 exports.SearchProduct = catchAsync(async (req, res, next) => {
-  const { name } = req.query;
+  const { name, Category } = req.query;
+
   const options = {};
   if (name) options.name = { $regex: name, $options: "i" };
+  if (Category) options.Category = Category;
 
+  console.log(options);
   const products = await Product.find(options);
-
   res.status(200).json({
-    num: products.length,
+    numOfProducts: products.length,
     data: {
       data: products,
     },

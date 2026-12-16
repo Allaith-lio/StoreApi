@@ -1,7 +1,7 @@
 const productController = require("../Controllers/ProductController");
 const Express = require("express");
 const router = Express.Router();
-
+router.route("/search").get(productController.SearchProduct);
 router
   .route("/")
   .get(productController.getAllProduct)
@@ -13,5 +13,4 @@ router
   .patch(productController.updateProduct)
   .delete(productController.deleteProduct);
 
-router.route("/Search").get(productController.SearchProduct);
 module.exports = router;
