@@ -43,7 +43,7 @@ exports.updateProduct = catchAsync(async (req, res, next) => {
       message: "please enter a new name and a new value for the Task!",
     });
   }
-  const updatedProd = await Product.findOneAndUpdate(
+  const updatedProd = await Product.findByIdAndUpdate(
     id,
     { name, price },
     { new: true, runValidators: true },
@@ -76,7 +76,6 @@ exports.SearchProduct = catchAsync(async (req, res, next) => {
   if (name) options.name = { $regex: name, $options: "i" };
   if (Category) options.Category = Category;
 
-  console.log(options);
   const products = await Product.find(options);
   res.status(200).json({
     numOfProducts: products.length,
