@@ -1,37 +1,43 @@
+const { json } = require("express");
 const Product = require("../modules/ProductsSchema");
 const catchAsync = require("../Utlis/catchAsync");
 
 exports.getAllProduct = catchAsync(async (req, res, next) => {
-  const products = await Product.find({});
   const SORTS = {
     price: { price: 1, _id: 1 },
     "-price": { price: -1, _id: 1 },
     Category: { Category: 1 },
   };
 
+  const reqString = [...req.query.filter].join("").split(",");
+  const CategoryFields = ["Electronics", "Sports"];
+  const query = {};
+  if (req.query.filter) {
+    const category = String(req.query.filter).trim();
+    if (!CategoryFields.includes(category)) {
+      return res.status(400).json({ message: "Invalid category" });
+    }
+    query.Category = category;
+  }
   const Sort = SORTS[req.query.sort ?? "price"];
-  if (!Sort) {
-    res.status(200).json({
-      message: "succes",
-      ProductNumber: products.length,
-      data: {
-        data: products,
-      },
+  const products = await Product.find(query);
+
+  if (Sort) {
+    const sortedProducts = await Product.find(query).sort(Sort);
+    return res.status(200).json({
+      message: "Success",
+      ProductNumber: sortedProducts.length,
+      data: { data: sortedProducts },
     });
   }
-  // if (req.query.sort) {
-  //   const queryobg = { ...req.query };
-  //   console.log(queryobg);
-  //   const pro = await Product.find({}).sort({ price: -1 });
-  // }
-  const pro = await Product.find({}).sort(Sort);
-  res.status(200).json({
-    message: "Success",
-    ProductNumber: products.length,
-    data: {
-      data: pro,
-    },
-  });
+  // const pro = await Product.find({}).sort(Sort);
+  // res.status(200).json({
+  //   message: "Success",
+  //   ProductNumber: products.length,
+  //   data: {
+  //     data: pro,
+  //   },
+  // });
 });
 
 exports.getProduct = catchAsync(async (req, res, next) => {
