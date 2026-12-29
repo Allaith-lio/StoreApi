@@ -3,12 +3,33 @@ const catchAsync = require("../Utlis/catchAsync");
 
 exports.getAllProduct = catchAsync(async (req, res, next) => {
   const products = await Product.find({});
+  const SORTS = {
+    price: { price: 1, _id: 1 },
+    "-price": { price: -1, _id: 1 },
+    Category: { Category: 1 },
+  };
 
+  const Sort = SORTS[req.query.sort ?? "price"];
+  if (!Sort) {
+    res.status(200).json({
+      message: "succes",
+      ProductNumber: products.length,
+      data: {
+        data: products,
+      },
+    });
+  }
+  // if (req.query.sort) {
+  //   const queryobg = { ...req.query };
+  //   console.log(queryobg);
+  //   const pro = await Product.find({}).sort({ price: -1 });
+  // }
+  const pro = await Product.find({}).sort(Sort);
   res.status(200).json({
-    message: "succes",
+    message: "Success",
     ProductNumber: products.length,
     data: {
-      data: products,
+      data: pro,
     },
   });
 });
