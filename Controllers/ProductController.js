@@ -45,7 +45,6 @@ exports.getProduct = catchAsync(async (req, res, next) => {
   const prod = await Product.findOne({ id });
   res.status(200).json({
     message: "succes",
-    ProductNumber: prod.length,
     data: {
       data: prod,
     },

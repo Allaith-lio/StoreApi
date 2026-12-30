@@ -5,6 +5,8 @@ const mongoose = require("mongoose");
 const app = express();
 const PORT = process.env.PORT || 8000;
 const productRouter = require("./routers/ProductRoute");
+const UserRouter = require("./routers/UserRoute");
+
 app.use(express.json());
 
 app.use((req, res, next) => {
@@ -24,7 +26,7 @@ app.get("/", (req, res) => {
 });
 
 app.use("/api/v1/products", productRouter);
-
+// app.use("api/v1/users", UserRouter);
 mongoose
   .connect(process.env.MONGO_URI)
   .then(() => {
