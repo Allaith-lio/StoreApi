@@ -26,7 +26,7 @@ app.get("/", (req, res) => {
 });
 
 app.use("/api/v1/products", productRouter);
-// app.use("api/v1/users", UserRouter);
+app.use("/api/v1/users", UserRouter);
 mongoose
   .connect(process.env.MONGO_URI)
   .then(() => {
